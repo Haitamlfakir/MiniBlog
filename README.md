@@ -1,19 +1,65 @@
-# React + Vite
+# MiniBlog Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mini-projet React : une petite application pour parcourir des articles de blog, lire leurs commentaires, consulter le profil des auteurs, garder des favoris et publier un article.
 
-Currently, two official plugins are available:
+Les données viennent de l'API de test [JSONPlaceholder](https://jsonplaceholder.typicode.com).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fonctionnalités
 
-## React Compiler
+- Liste des articles avec recherche en temps réel par titre
+- Détail d'un article avec ses commentaires
+- Liste des auteurs et profil de chaque auteur
+- Favoris conservés après rechargement (localStorage)
+- Création d'un article (requête POST simulée)
+- Messages de chargement et d'erreur, page 404
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Technologies
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- React et Vite
+- react-router-dom
+- fetch
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Il faut avoir Node.js installé. Dans le dossier du projet :
+
+```bash
+npm install
+npm run dev
+```
+
+Ouvrir ensuite l'adresse affichée dans le terminal (en général http://localhost:5173).
+
+## Routes
+
+| Route | Page |
+|---|---|
+| `/` | Accueil |
+| `/articles` | Liste des articles |
+| `/articles/:id` | Détail d'un article |
+| `/auteurs` | Liste des auteurs |
+| `/auteurs/:id` | Profil d'un auteur |
+| `/nouveau` | Nouvel article |
+| `/favoris` | Favoris |
+| `*` | Page 404 |
+
+## Hooks utilisés
+
+- `useState` : données chargées, recherche, formulaire, favoris
+- `useEffect` : appels API et sauvegarde des favoris
+- `useContext` : partage des favoris entre les pages
+- `useFetch` (hook personnalisé) : renvoie `data`, `loading` et `error`
+
+## Captures d'écran
+
+![Liste des articles](screenshots/articles.png)
+![Détail d'un article](screenshots/detail.png)
+![Favoris](screenshots/favoris.png)
+
+## Remarque
+
+JSONPlaceholder n'enregistre rien : un article créé n'apparaît pas dans la liste.
+
+## Auteur
+
+Haitam
