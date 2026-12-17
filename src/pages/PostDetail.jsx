@@ -1,6 +1,7 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
 import { API_URL } from "../api";
+import { useFavorites } from "../context/FavoritesContext";
 
 export default function PostDetail() {
   const { id } = useParams();
@@ -11,6 +12,7 @@ export default function PostDetail() {
     loading: commentsLoading,
     error: commentsError,
   } = useFetch(API_URL + "/posts/" + id + "/comments");
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   if (loading) {
     return <p>Chargement…</p>;
@@ -33,6 +35,10 @@ export default function PostDetail() {
         <div key={c.id} className="carte">
           <strong>{c.email}</strong>
           <p>{c.body}</p>
+          <button onClick={() => toggleFavorite(post)}>
+            {isFavorite(post.id) ? "★ Retirer des favoris" : "☆ Ajouter aux favoris"}
+          </button>
+          <br />
         </div>
       ))}
     </div>
