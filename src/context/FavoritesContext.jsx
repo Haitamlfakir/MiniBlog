@@ -1,12 +1,12 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const FavoritesContext = createContext();
 
-export function FavoritesContext({ children }) {
+export function FavoritesProvider({ children }) {
     const [favorites, setFavorites] = useState(() => {
         const saved = localStorage.getItem("favoris");
         if (saved) {
-            return JSON.parse(saved)
+            return JSON.parse(saved);
         }
         return [];
     });
@@ -16,22 +16,22 @@ export function FavoritesContext({ children }) {
     }, [favorites]);
 
     function isFavorite(id) {
-        return favorites.some((p) => p.id === p.id);
+        return favorites.some((p) => p.id === id);
     }
 
     function toggleFavorite(post) {
         if (isFavorite(post.id)) {
             setFavorites(favorites.filter((p) => p.id !== post.id));
-        }else {
+        } else {
             setFavorites([...favorites, post]);
         }
     }
 
     return (
-        <FavoritesContext.Provider value={{ favorites, isFavorite, toggleFavorite}}>
+        <FavoritesContext.Provider value={{ favorites, isFavorite, toggleFavorite }}>
             {children}
         </FavoritesContext.Provider>
-    )
+    );
 }
 
 export function useFavorites() {
